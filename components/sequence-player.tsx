@@ -485,8 +485,8 @@ function drawImageContained(
   height: number,
 ) {
   const aspectRatio = image.naturalWidth / image.naturalHeight;
-  const maxWidth = width * (width > 920 ? 0.96 : 1.02);
-  const maxHeight = height * 0.94;
+  const maxWidth = width;
+  const maxHeight = height;
   let drawWidth = maxWidth;
   let drawHeight = drawWidth / aspectRatio;
 
@@ -496,7 +496,7 @@ function drawImageContained(
   }
 
   const x = width * 0.5 - drawWidth / 2;
-  const y = height * 0.52 - drawHeight / 2;
+  const y = height * 0.5 - drawHeight / 2;
   ctx.drawImage(image, x, y, drawWidth, drawHeight);
 }
 
@@ -533,9 +533,10 @@ export function SequencePlayer({
     }
 
     const updateViewport = () => {
+      const rect = node.getBoundingClientRect();
       setViewport({
-        width: window.innerWidth,
-        height: window.innerHeight,
+        width: rect.width,
+        height: rect.height,
         dpr: Math.min(window.devicePixelRatio || 1, 2),
       });
     };
