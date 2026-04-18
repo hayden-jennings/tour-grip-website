@@ -195,7 +195,10 @@ export const textOverlays: TextOverlay[] = [
     align: "center",
     maxWidth: "15vw",
     lines: [
-      { text: "Auto-activates the moment your glove seats on.", style: "hand-text" },
+      {
+        text: "Auto-activates the moment your glove seats on.",
+        style: "hand-text",
+      },
     ],
   },
   {
@@ -206,7 +209,9 @@ export const textOverlays: TextOverlay[] = [
     y: 0.4,
     align: "center",
     maxWidth: "15vw",
-    lines: [{ text: "Powers down the moment you remove it.", style: "hand-text" }],
+    lines: [
+      { text: "Powers down the moment you remove it.", style: "hand-text" },
+    ],
   },
   {
     id: "glove-bottom-left",
@@ -217,7 +222,10 @@ export const textOverlays: TextOverlay[] = [
     align: "center",
     maxWidth: "15vw",
     lines: [
-      { text: "Restores shape and structure between holes.", style: "hand-text" },
+      {
+        text: "Restores shape and structure between holes.",
+        style: "hand-text",
+      },
     ],
   },
   {

@@ -150,14 +150,14 @@ body {
 .overlay-hand-text {
   font-family: var(--font-display), sans-serif;
   opacity: 0.70;
-  font-size: clamp(0.9rem, 1.1vw, 1.2rem);
+  font-size: clamp(1.2rem, 1.3vw, 1.5rem);
   font-weight: 400;
   text-shadow: 0 1px 6px rgba(0, 0, 0, 0.7);
 }
 
 .overlay-hint {
   font-family: var(--font-inter), sans-serif;
-  font-size: 0.75rem;
+  font-size: .9rem;
   font-weight: 400;
   letter-spacing: 0.3em;
   text-transform: uppercase;
@@ -169,7 +169,7 @@ body {
   margin-top: 0.5rem;
   animation: hint-bounce 2s ease-in-out infinite;
   color: rgba(255, 255, 255, 0.3);
-  font-size: 1.25rem;
+  font-size: 1.5rem;
 }
 
 @keyframes hint-bounce {
