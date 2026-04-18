@@ -1,15 +1,10 @@
 import type { Metadata } from "next";
-import { Inter, Sora } from "next/font/google";
+import { Montserrat } from "next/font/google";
 import "./globals.css";
 
-const inter = Inter({
-  variable: "--font-inter",
-  subsets: ["latin"],
-});
-
-const sora = Sora({
-  variable: "--font-display",
-  subsets: ["latin"],
+const montserrat = Montserrat({
+  variable: "--font-montserrat",
+  // subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
 });
 
@@ -25,7 +20,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${inter.variable} ${sora.variable}`}>
+    <html lang="en" className={montserrat.variable}>
       <body>{children}</body>
     </html>
   );

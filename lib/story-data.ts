@@ -20,28 +20,28 @@ export const storyBeats: StoryBeat[] = [
     id: "engineering",
     label: "Engineering",
     start: 0.25,
-    end: 0.75,
+    end: 0.71,
     startFrame: 241,
     endFrame: 750,
   },
   {
     id: "fit",
     label: "Use case",
-    start: 0.75,
+    start: 0.71,
     end: 1,
     startFrame: 751,
-    endFrame: 990,
+    endFrame: 1050,
   },
 ];
 
 export const sequenceConfig = {
-  totalFrames: 990,
+  totalFrames: 1050,
   basePath: "/sequence/tourgrip/frame_",
   padLength: 4,
   extensions: ["webp", "png", "jpg", "jpeg"] as const,
   background: "#050505",
   preloadRadius: 40,
-  keyFrames: [1, 240, 241, 480, 750, 751, 990] as const,
+  keyFrames: [1, 240, 241, 480, 750, 751, 1050] as const,
 };
 
 // Each keyframe defines the player's scale and position at a given scroll progress.
@@ -107,7 +107,8 @@ export type TextOverlay = {
       | "kicker"
       | "hint"
       | "split-left"
-      | "split-right";
+      | "split-right"
+      | "hand-text";
   }>;
 };
 
@@ -192,9 +193,9 @@ export const textOverlays: TextOverlay[] = [
     x: 0.2,
     y: 0.4,
     align: "center",
-    maxWidth: "20vw",
+    maxWidth: "15vw",
     lines: [
-      { text: "Auto-activates the moment your glove seats on.", style: "body" },
+      { text: "Auto-activates the moment your glove seats on.", style: "hand-text" },
     ],
   },
   {
@@ -204,8 +205,8 @@ export const textOverlays: TextOverlay[] = [
     x: 0.8,
     y: 0.4,
     align: "center",
-    maxWidth: "20vw",
-    lines: [{ text: "Powers down the moment you remove it.", style: "body" }],
+    maxWidth: "15vw",
+    lines: [{ text: "Powers down the moment you remove it.", style: "hand-text" }],
   },
   {
     id: "glove-bottom-left",
@@ -214,9 +215,9 @@ export const textOverlays: TextOverlay[] = [
     x: 0.2,
     y: 0.62,
     align: "center",
-    maxWidth: "20vw",
+    maxWidth: "15vw",
     lines: [
-      { text: "Restores shape and structure between holes.", style: "body" },
+      { text: "Restores shape and structure between holes.", style: "hand-text" },
     ],
   },
   {
@@ -226,11 +227,11 @@ export const textOverlays: TextOverlay[] = [
     x: 0.8,
     y: 0.62,
     align: "center",
-    maxWidth: "20vw",
+    maxWidth: "15vw",
     lines: [
       {
         text: "Consistent feel from the first hole to the last.",
-        style: "body",
+        style: "hand-text",
       },
     ],
   },
