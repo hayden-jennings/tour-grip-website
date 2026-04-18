@@ -8,6 +8,7 @@ import {
 } from "framer-motion";
 import { useRef, useState } from "react";
 
+import { interpolateStage } from "@/lib/story-data";
 import { SequencePlayer } from "./sequence-player";
 
 export function ScrollStory() {
@@ -32,13 +33,22 @@ export function ScrollStory() {
     },
   );
 
+  const stage = interpolateStage(progress);
+
   return (
     <section className="story-shell" ref={containerRef}>
       <div className="story-stage">
-        <SequencePlayer
-          progress={progress}
-          reducedMotion={Boolean(prefersReducedMotion)}
-        />
+        <div
+          className="story-stage__player"
+          style={{
+            transform: `scale(${stage.scale}) translate(${stage.x * 100}vw, ${stage.y * 100}vh)`,
+          }}
+        >
+          <SequencePlayer
+            progress={progress}
+            reducedMotion={Boolean(prefersReducedMotion)}
+          />
+        </div>
       </div>
     </section>
   );

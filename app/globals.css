@@ -52,6 +52,11 @@ body {
   justify-content: center;
 }
 
+.story-stage__player {
+  transform-origin: center center;
+  will-change: transform;
+}
+
 .sequence-player {
   position: relative;
   aspect-ratio: 16 / 9;
