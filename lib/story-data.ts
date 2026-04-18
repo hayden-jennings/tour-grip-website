@@ -22,26 +22,26 @@ export const storyBeats: StoryBeat[] = [
     start: 0.25,
     end: 0.75,
     startFrame: 241,
-    endFrame: 720,
+    endFrame: 750,
   },
   {
     id: "fit",
     label: "Use case",
     start: 0.75,
     end: 1,
-    startFrame: 721,
-    endFrame: 960,
+    startFrame: 751,
+    endFrame: 990,
   },
 ];
 
 export const sequenceConfig = {
-  totalFrames: 960,
+  totalFrames: 990,
   basePath: "/sequence/tourgrip/frame_",
   padLength: 4,
   extensions: ["webp", "png", "jpg", "jpeg"] as const,
   background: "#050505",
   preloadRadius: 40,
-  keyFrames: [1, 240, 241, 480, 720, 721, 960] as const,
+  keyFrames: [1, 240, 241, 480, 750, 751, 990] as const,
 };
 
 // Each keyframe defines the player's scale and position at a given scroll progress.
@@ -58,7 +58,7 @@ export const stageKeyframes: Array<{
   { at: 0.05, scale: 1, x: 0, y: 0.05 },
   { at: 0.15, scale: 1, x: 0.15, y: 0.05 },
   { at: 0.25, scale: 1, x: 0.15, y: 0.05 },
-  { at: 0.40, scale: 1, x: 0, y: 0.05 },
+  { at: 0.4, scale: 1, x: 0, y: 0.05 },
   { at: 0.75, scale: 1, x: 0, y: 0.05 },
 ];
 
@@ -87,6 +87,166 @@ export function interpolateStage(progress: number): {
   }
   const last = kf[kf.length - 1];
   return { scale: last.scale, x: last.x, y: last.y };
+}
+
+// x/y are viewport fractions: x=0.5 y=0.5 = dead center, x=0 y=0 = top-left corner
+// align controls CSS text-align and transform anchor
+export type TextOverlay = {
+  id: string;
+  fadeIn: [number, number];
+  fadeOut: [number, number];
+  x: number;
+  y: number;
+  align: "left" | "center" | "right";
+  maxWidth?: string;
+  lines: Array<{
+    text: string;
+    style:
+      | "headline"
+      | "body"
+      | "kicker"
+      | "hint"
+      | "split-left"
+      | "split-right";
+  }>;
+};
+
+export const textOverlays: TextOverlay[] = [
+  {
+    id: "scroll-hint",
+    fadeIn: [0, 0],
+    fadeOut: [0.03, 0.05],
+    x: 0.5,
+    y: 0.88,
+    align: "center",
+    lines: [{ text: "SCROLL", style: "hint" }],
+  },
+  {
+    id: "hero",
+    fadeIn: [0.08, 0.15],
+    fadeOut: [0.25, 0.33],
+    x: 0.13,
+    y: 0.5,
+    align: "left",
+    maxWidth: "32vw",
+    lines: [
+      { text: "Keep your glove dry", style: "headline" },
+      {
+        text: "TourGrip uses precision airflow to restore feel and structure, hole after hole.",
+        style: "body",
+      },
+    ],
+  },
+  {
+    id: "eng-1",
+    fadeIn: [0.34, 0.37],
+    fadeOut: [0.45, 0.48],
+    x: 0.5,
+    y: 0.5,
+    align: "center",
+    maxWidth: "36vw",
+    lines: [
+      { text: "Axial airflow system", style: "kicker" },
+      {
+        text: "Moves air through the glove\u2019s shape, not around it. Quiet, directed, effective.",
+        style: "body",
+      },
+    ],
+  },
+  {
+    id: "eng-2",
+    fadeIn: [0.52, 0.55],
+    fadeOut: [0.63, 0.66],
+    x: 0.5,
+    y: 0.5,
+    align: "center",
+    maxWidth: "36vw",
+    lines: [
+      { text: "Copper-routed power path", style: "kicker" },
+      {
+        text: "Compact internal wiring designed for rechargeability and daily carry.",
+        style: "body",
+      },
+    ],
+  },
+  // {
+  //   id: "eng-3",
+  //   fadeIn: [0.57, 0.6],
+  //   fadeOut: [0.69, 0.72],
+  //   x: 0.5,
+  //   y: 0.5,
+  //   align: "center",
+  //   maxWidth: "36vw",
+  //   lines: [
+  //     { text: "Magnetic alignment", style: "kicker" },
+  //     {
+  //       text: "Snap-fit assembly holds every component in place under movement.",
+  //       style: "body",
+  //     },
+  //   ],
+  // },
+  {
+    id: "glove-top-left",
+    fadeIn: [0.72, 0.81],
+    fadeOut: [0.97, 1.0],
+    x: 0.2,
+    y: 0.4,
+    align: "center",
+    maxWidth: "20vw",
+    lines: [
+      { text: "Auto-activates the moment your glove seats on.", style: "body" },
+    ],
+  },
+  {
+    id: "glove-top-right",
+    fadeIn: [0.72, 0.81],
+    fadeOut: [0.97, 1.0],
+    x: 0.8,
+    y: 0.4,
+    align: "center",
+    maxWidth: "20vw",
+    lines: [{ text: "Powers down the moment you remove it.", style: "body" }],
+  },
+  {
+    id: "glove-bottom-left",
+    fadeIn: [0.85, 0.94],
+    fadeOut: [0.97, 1.0],
+    x: 0.2,
+    y: 0.62,
+    align: "center",
+    maxWidth: "20vw",
+    lines: [
+      { text: "Restores shape and structure between holes.", style: "body" },
+    ],
+  },
+  {
+    id: "glove-bottom-right",
+    fadeIn: [0.85, 0.94],
+    fadeOut: [0.97, 1.0],
+    x: 0.8,
+    y: 0.62,
+    align: "center",
+    maxWidth: "20vw",
+    lines: [
+      {
+        text: "Consistent feel from the first hole to the last.",
+        style: "body",
+      },
+    ],
+  },
+];
+
+export function computeOverlayOpacity(
+  progress: number,
+  fadeIn: [number, number],
+  fadeOut: [number, number],
+): number {
+  if (progress < fadeIn[0] || progress > fadeOut[1]) return 0;
+  if (progress >= fadeIn[1] && progress <= fadeOut[0]) return 1;
+  if (progress < fadeIn[1]) {
+    return (progress - fadeIn[0]) / (fadeIn[1] - fadeIn[0]);
+  }
+  return 1 - (progress - fadeOut[0]) / (fadeOut[1] - fadeOut[0]);
 }
 
 export const productHighlights = [

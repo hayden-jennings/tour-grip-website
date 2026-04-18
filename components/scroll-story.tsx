@@ -10,6 +10,7 @@ import { useRef, useState } from "react";
 
 import { interpolateStage } from "@/lib/story-data";
 import { SequencePlayer } from "./sequence-player";
+import { StoryOverlays } from "./story-overlays";
 
 export function ScrollStory() {
   const containerRef = useRef<HTMLElement | null>(null);
@@ -49,6 +50,7 @@ export function ScrollStory() {
             reducedMotion={Boolean(prefersReducedMotion)}
           />
         </div>
+        <StoryOverlays progress={progress} />
       </div>
     </section>
   );
